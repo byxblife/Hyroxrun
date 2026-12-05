@@ -370,7 +370,7 @@
       padding: 16px 18px;
     }
 
-    .run-goal-item + .run-goal-item {
+    .run-goal-item+.run-goal-item {
       border-left: 1px solid rgba(89, 168, 255, 0.18);
     }
 
@@ -394,7 +394,7 @@
       gap: 8px;
     }
 
-    .run-goal-metric + .run-goal-metric {
+    .run-goal-metric+.run-goal-metric {
       padding-top: 14px;
       border-top: 1px solid rgba(89, 168, 255, 0.18);
     }
@@ -502,7 +502,7 @@
       gap: 2px;
     }
 
-    .calendar-side-metric + .calendar-side-metric {
+    .calendar-side-metric+.calendar-side-metric {
       padding-top: 5px;
       border-top: 1px solid rgba(89, 168, 255, 0.18);
     }
@@ -1446,7 +1446,8 @@
       }
     }
 
-    @media (max-width: 1180px), (orientation: portrait) {
+    @media (max-width: 1180px),
+    (orientation: portrait) {
 
       .stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1602,7 +1603,7 @@
         grid-template-columns: 1fr;
       }
 
-      .run-goal-item + .run-goal-item {
+      .run-goal-item+.run-goal-item {
         border-top: 1px solid rgba(89, 168, 255, 0.18);
         border-left: 0;
       }
@@ -1893,269 +1894,268 @@
         <strong>訓練紀錄：</strong>以時間、距離與平均配速查看進步趨勢；僅納入室外跑步，已排除步行資料。
       </p>
       <nav class="app-tabs" role="tablist" aria-label="HYROX 訓練中心主要分頁">
-        <button class="app-tab-button" id="tab-training-records" type="button" role="tab"
-          aria-selected="true" aria-controls="panel-training-records" data-tab-target="training-records">
+        <button class="app-tab-button" id="tab-training-records" type="button" role="tab" aria-selected="true"
+          aria-controls="panel-training-records" data-tab-target="training-records">
           訓練紀錄
         </button>
-        <button class="app-tab-button" id="tab-training-plan" type="button" role="tab"
-          aria-selected="false" aria-controls="panel-training-plan" data-tab-target="training-plan" tabindex="-1">
+        <button class="app-tab-button" id="tab-training-plan" type="button" role="tab" aria-selected="false"
+          aria-controls="panel-training-plan" data-tab-target="training-plan" tabindex="-1">
           訓練計畫
         </button>
-        <button class="app-tab-button" id="tab-race-rules" type="button" role="tab"
-          aria-selected="false" aria-controls="panel-race-rules" data-tab-target="race-rules" tabindex="-1">
+        <button class="app-tab-button" id="tab-race-rules" type="button" role="tab" aria-selected="false"
+          aria-controls="panel-race-rules" data-tab-target="race-rules" tabindex="-1">
           比賽規則
         </button>
       </nav>
     </header>
 
     <main>
-    <div class="app-tab-panel" id="panel-training-records" role="tabpanel" aria-labelledby="tab-training-records">
-    <section class="stats" id="stats"></section>
+      <div class="app-tab-panel" id="panel-training-records" role="tabpanel" aria-labelledby="tab-training-records">
+        <section class="stats" id="stats"></section>
 
-    <section class="panel" style="margin-top: 20px;">
-      <div class="calendar-panel">
-        <div>
-          <h2>補充圖：每月跑步訓練月曆</h2>
-          <p class="desc">
-            這一塊不是看跑得多快，而是幫你回顧「哪幾天有真的出去跑」。中間顯示今天所在月份，左右保留前後月，
-            讓你可以往前回顧，也可以順手看看下個月有哪些空白天數還能安排。
-          </p>
-        </div>
-        <div class="calendar-summary" id="trainingCalendarSummary"></div>
-        <div class="run-goal-progress" id="runGoalProgress" role="group" aria-label="目前跑步時間與跑量目標進度"></div>
-        <p class="run-goal-source" id="runGoalSource"></p>
-        <div class="calendar-layout">
-          <div class="calendar-side">
-            <div class="calendar-side-summary">
-              <div class="calendar-month-label" id="prevMonthLabel"></div>
-              <div class="calendar-side-goal" id="prevMonthRunGoal"></div>
+        <section class="panel" style="margin-top: 20px;">
+          <div class="calendar-panel">
+            <div>
+              <h2>補充圖：每月跑步訓練月曆</h2>
+              <p class="desc">
+                這一塊不是看跑得多快，而是幫你回顧「哪幾天有真的出去跑」。中間顯示今天所在月份，左右保留前後月，
+                讓你可以往前回顧，也可以順手看看下個月有哪些空白天數還能安排。
+              </p>
             </div>
-            <div class="mini-calendar" id="prevMiniCalendar"></div>
-            <button class="calendar-nav" id="calendarPrevBtn" type="button" aria-label="切換到上個月">&lt;</button>
-          </div>
-
-          <div class="calendar-main">
-            <div class="calendar-main-top">
-              <div class="calendar-main-title">
-                <h3 id="currentMonthLabel"></h3>
-                <p id="currentMonthRange"></p>
+            <div class="calendar-summary" id="trainingCalendarSummary"></div>
+            <div class="run-goal-progress" id="runGoalProgress" role="group" aria-label="目前跑步時間與跑量目標進度"></div>
+            <p class="run-goal-source" id="runGoalSource"></p>
+            <div class="calendar-layout">
+              <div class="calendar-side">
+                <div class="calendar-side-summary">
+                  <div class="calendar-month-label" id="prevMonthLabel"></div>
+                  <div class="calendar-side-goal" id="prevMonthRunGoal"></div>
+                </div>
+                <div class="mini-calendar" id="prevMiniCalendar"></div>
+                <button class="calendar-nav" id="calendarPrevBtn" type="button" aria-label="切換到上個月">&lt;</button>
               </div>
-              <div class="calendar-chip" id="currentMonthChip"></div>
+
+              <div class="calendar-main">
+                <div class="calendar-main-top">
+                  <div class="calendar-main-title">
+                    <h3 id="currentMonthLabel"></h3>
+                    <p id="currentMonthRange"></p>
+                  </div>
+                  <div class="calendar-chip" id="currentMonthChip"></div>
+                </div>
+                <div class="calendar-weekdays" id="calendarWeekdays"></div>
+                <div class="calendar-days" id="calendarDays"></div>
+                <div class="calendar-legend">
+                  <span><i class="calendar-legend-mark">✓</i> 有跑步訓練紀錄</span>
+                  <span><i class="calendar-legend-mark"
+                      style="background:rgba(255,255,255,0.92); color:var(--accent-deep);">今</i> 今天</span>
+                </div>
+              </div>
+
+              <div class="calendar-side">
+                <div class="calendar-side-summary">
+                  <div class="calendar-month-label" id="nextMonthLabel"></div>
+                  <div class="calendar-side-goal" id="nextMonthRunGoal"></div>
+                </div>
+                <div class="mini-calendar" id="nextMiniCalendar"></div>
+                <button class="calendar-nav" id="calendarNextBtn" type="button" aria-label="切換到下個月">&gt;</button>
+              </div>
             </div>
-            <div class="calendar-weekdays" id="calendarWeekdays"></div>
-            <div class="calendar-days" id="calendarDays"></div>
-            <div class="calendar-legend">
-              <span><i class="calendar-legend-mark">✓</i> 有跑步訓練紀錄</span>
-              <span><i class="calendar-legend-mark" style="background:rgba(255,255,255,0.92); color:var(--accent-deep);">今</i> 今天</span>
+          </div>
+        </section>
+
+        <section class="grid chart-grid">
+          <article class="panel">
+            <h2>主圖：進步趨勢總覽</h2>
+            <p class="desc">
+              三個指標都共用同一條日期軸，但分成三排獨立顯示，這樣你不用被不同單位搞混，
+              還是能直接對照同一天的時間、距離與配速是否一起進步。
+              第一排看有沒有越跑越久，第二排看有沒有越跑越遠，第三排看平均配速有沒有改善。
+            </p>
+            <div class="chart-wrap chart-wrap-transparent">
+              <svg id="progressOverviewChart" viewBox="0 0 760 650" aria-label="進步趨勢總覽圖"></svg>
+            </div>
+            <div class="legend">
+              <span><i class="swatch" style="background:#59a8ff;"></i> 訓練時間趨勢</span>
+              <span><i class="swatch" style="background:#2a5b6d;"></i> 距離趨勢</span>
+              <span><i class="swatch" style="background:#00d96d;"></i> 平均配速趨勢</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>補充圖：累積訓練時間 / 距離</h2>
+            <p class="desc">
+              如果你想知道最近是不是穩定累積，而不是偶爾跑一次，這張圖最有用。
+              它把總訓練時間和總距離一路往上累加，幫你看整體訓練量是不是有持續堆起來。
+            </p>
+            <div class="chart-wrap">
+              <svg id="cumulativeTrendChart" viewBox="0 0 640 400" aria-label="累積訓練時間與距離圖"></svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="two-col">
+          <article class="note-card">
+            <h3>為什麼我會這樣畫</h3>
+            <ul>
+              <li>你現在想先看「有沒有進步」，所以我把日期放成主軸，而不是先把單次效率放成主角。</li>
+              <li>三排趨勢共用同一組日期，最容易對照出「時間變長時，距離有沒有一起變長，配速有沒有一起變好」。</li>
+              <li>再補一張累積圖，是為了區分你是穩定累積，還是只是偶爾出現一次高峰。</li>
+              <li>先把步行排除，只保留跑步，避免不同運動型態混在一起讓判讀失真。</li>
+            </ul>
+          </article>
+
+          <article class="note-card">
+            <h3>這版先幫你回答的問題</h3>
+            <ul id="insights"></ul>
+          </article>
+        </section>
+
+        <section class="grid chart-grid" style="margin-top: 20px;">
+          <article class="panel">
+            <h2>補充圖：距離趨勢放大看</h2>
+            <p class="desc">
+              這張圖只放大看距離，是因為距離通常最能代表耐力底子有沒有慢慢變厚。
+              如果你之後要做 Hyrox 訓練安排，這張圖會比單看配速更容易判斷底量是否夠。
+            </p>
+            <div class="chart-wrap">
+              <svg id="distanceTrendChart" viewBox="0 0 760 360" aria-label="距離趨勢圖"></svg>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>補充圖：2.4公里完成趨勢</h2>
+            <p class="desc">
+              這張圖專門看你每次室外跑步時，達到 2.4 公里的時間點有沒有越來越快。
+              因為 2.4 公里是固定目標，所以用完成時間看趨勢最直覺，越低就代表越快達標。
+            </p>
+            <div class="chart-wrap">
+              <svg id="target2400Chart" viewBox="0 0 760 360" aria-label="2.4公里完成時間趨勢圖"></svg>
+            </div>
+            <div class="legend" id="target2400Summary"></div>
+          </article>
+        </section>
+
+        <section class="panel" style="margin-top: 20px;">
+          <h2>補充圖：心率區間累積占比</h2>
+          <p class="desc">
+            這張圖統計有心率區間資料的室外跑步紀錄，呈現每個 Zone 累積時間占比。
+            如果長跑目標是控制在 Zone 2 或 Zone 3，可以先看這兩區加起來是否逐漸提高。
+          </p>
+          <div class="chart-wrap">
+            <svg id="heartRateZoneChart" viewBox="0 0 760 340" aria-label="心率區間累積占比圖"></svg>
+          </div>
+          <div class="legend" id="heartRateZoneSummary"></div>
+        </section>
+
+        <section class="panel" style="margin-top: 20px;">
+          <h2>補充圖：時間 × 距離 × 配速關係</h2>
+          <p class="desc">
+            這張保留下來當第二層判讀。當你先確認趨勢後，再回頭看單次訓練，
+            就能知道某一次是因為跑得久才跑得遠，還是真的效率變高。
+          </p>
+          <div class="chart-wrap">
+            <svg id="relationshipChart" viewBox="0 0 760 420" aria-label="時間距離配速關係圖"></svg>
+          </div>
+        </section>
+
+        <section class="panel" id="runDetailsPanel" style="margin-top: 20px;">
+          <h2 id="runDetailsHeading">跑步資料明細</h2>
+          <p class="desc">
+            這裡保留每筆原始紀錄的重要欄位，方便你對照圖表，確認資料是否符合你的訓練記憶。
+          </p>
+          <div class="table-wrap">
+            <table aria-labelledby="runDetailsHeading">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>運動類型</th>
+                  <th>時間</th>
+                  <th>距離</th>
+                  <th>平均配速</th>
+                  <th>平均心率</th>
+                  <th>耗力等級</th>
+                </tr>
+              </thead>
+              <tbody id="dataTable"></tbody>
+            </table>
+          </div>
+          <div class="table-actions">
+            <button class="table-toggle" id="tableToggle" type="button" aria-expanded="false" aria-controls="dataTable">
+              展開全部
+            </button>
+          </div>
+          <p class="footnote">
+            資料來源：<code>03_Records/outdoor_run.csv</code>。目前圖表只納入「室外跑步」資料，未納入步行。
+          </p>
+        </section>
+      </div>
+
+      <div class="app-tab-panel" id="panel-training-plan" role="tabpanel" aria-labelledby="tab-training-plan" hidden>
+        <section class="hero tab-intro">
+          <h1>21 週訓練計畫</h1>
+          <p>
+            計畫期間為 2026/10/20～2027/03/13，每週三次、每次原則 40～70 分鐘。
+            健身房全期共十堂，前期每 2～3 週一次，最後 5 週每週一次。
+            安全完賽是主要目標，1 小時 45 分是第 19 週模擬後再評估的挑戰目標。
+          </p>
+          <div class="notice">
+            右腳踝平常基準約 3／10。若跑步時出現、隔天仍明顯或高於平常，下一次降低距離或強度；
+            若有腫脹、跛行或無法承重，停止訓練並尋求專業評估。
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>查看訓練安排</h2>
+          <p class="desc">週檢視可閱讀每次課程細節；月檢視可快速確認哪幾天安排訓練。</p>
+          <p class="desc">
+            計畫來源：<a href="data/hyrox_training_plan_2027_v0.10.xlsx" download>下載訓練計畫 Excel</a>。
+            日後可先調整 Excel，再更新網頁資料，保留依真實訓練狀況修訂的彈性。
+          </p>
+          <div class="training-toolbar">
+            <div class="view-toggle" aria-label="訓練計畫檢視方式">
+              <button class="view-toggle-button" id="weekViewButton" type="button" aria-pressed="true">週檢視</button>
+              <button class="view-toggle-button" id="monthViewButton" type="button" aria-pressed="false">月檢視</button>
+            </div>
+            <div class="period-navigation">
+              <button class="period-nav-button" id="planPrevButton" type="button" aria-label="上一個期間">&lt;</button>
+              <div class="period-label" id="trainingPeriodLabel" aria-live="polite"></div>
+              <button class="period-nav-button" id="planNextButton" type="button" aria-label="下一個期間">&gt;</button>
             </div>
           </div>
+          <div class="training-summary-line" id="trainingPlanSummary"></div>
+        </section>
 
-          <div class="calendar-side">
-            <div class="calendar-side-summary">
-              <div class="calendar-month-label" id="nextMonthLabel"></div>
-              <div class="calendar-side-goal" id="nextMonthRunGoal"></div>
-            </div>
-            <div class="mini-calendar" id="nextMiniCalendar"></div>
-            <button class="calendar-nav" id="calendarNextBtn" type="button" aria-label="切換到下個月">&gt;</button>
+        <div id="trainingWeekView"></div>
+        <div id="trainingMonthView" hidden></div>
+      </div>
+
+      <div class="app-tab-panel" id="panel-race-rules" role="tabpanel" aria-labelledby="tab-race-rules" hidden>
+        <section class="hero tab-intro">
+          <h1>男子公開組八站規則</h1>
+          <p>
+            依照比賽順序選擇站點，查看距離、重量、動作規則與訓練提醒。
+            內容由獨立 Markdown 文件維護，2026／2027 完整規則與台北站技術說明發布後仍需再次核對。
+          </p>
+        </section>
+
+        <div class="station-tabs" id="stationTabs" role="tablist" aria-label="HYROX 八個比賽站點"></div>
+        <section class="station-content" id="stationContent" aria-live="polite">
+          <div class="station-visual">
+            <img id="stationImage" src="assets/hyrox-stations/01-skierg-v2.png" alt="男子背向鏡頭並正面操作 SkiErg 的原創線條示意圖" />
           </div>
-        </div>
+          <article class="station-copy" id="stationCopy">
+            <h2>讀取比賽規則中</h2>
+            <p>正在載入站點資料。</p>
+          </article>
+        </section>
+        <p class="rules-status" id="rulesStatus">規則資料來源：<code>data/hyrox_competition_rules.md</code></p>
       </div>
-    </section>
-
-    <section class="grid chart-grid">
-      <article class="panel">
-        <h2>主圖：進步趨勢總覽</h2>
-        <p class="desc">
-          三個指標都共用同一條日期軸，但分成三排獨立顯示，這樣你不用被不同單位搞混，
-          還是能直接對照同一天的時間、距離與配速是否一起進步。
-          第一排看有沒有越跑越久，第二排看有沒有越跑越遠，第三排看平均配速有沒有改善。
-        </p>
-        <div class="chart-wrap chart-wrap-transparent">
-          <svg id="progressOverviewChart" viewBox="0 0 760 650" aria-label="進步趨勢總覽圖"></svg>
-        </div>
-        <div class="legend">
-          <span><i class="swatch" style="background:#59a8ff;"></i> 訓練時間趨勢</span>
-          <span><i class="swatch" style="background:#2a5b6d;"></i> 距離趨勢</span>
-          <span><i class="swatch" style="background:#00d96d;"></i> 平均配速趨勢</span>
-        </div>
-      </article>
-
-      <article class="panel">
-        <h2>補充圖：累積訓練時間 / 距離</h2>
-        <p class="desc">
-          如果你想知道最近是不是穩定累積，而不是偶爾跑一次，這張圖最有用。
-          它把總訓練時間和總距離一路往上累加，幫你看整體訓練量是不是有持續堆起來。
-        </p>
-        <div class="chart-wrap">
-          <svg id="cumulativeTrendChart" viewBox="0 0 640 400" aria-label="累積訓練時間與距離圖"></svg>
-        </div>
-      </article>
-    </section>
-
-    <section class="two-col">
-      <article class="note-card">
-        <h3>為什麼我會這樣畫</h3>
-        <ul>
-          <li>你現在想先看「有沒有進步」，所以我把日期放成主軸，而不是先把單次效率放成主角。</li>
-          <li>三排趨勢共用同一組日期，最容易對照出「時間變長時，距離有沒有一起變長，配速有沒有一起變好」。</li>
-          <li>再補一張累積圖，是為了區分你是穩定累積，還是只是偶爾出現一次高峰。</li>
-          <li>先把步行排除，只保留跑步，避免不同運動型態混在一起讓判讀失真。</li>
-        </ul>
-      </article>
-
-      <article class="note-card">
-        <h3>這版先幫你回答的問題</h3>
-        <ul id="insights"></ul>
-      </article>
-    </section>
-
-    <section class="grid chart-grid" style="margin-top: 20px;">
-      <article class="panel">
-        <h2>補充圖：距離趨勢放大看</h2>
-        <p class="desc">
-          這張圖只放大看距離，是因為距離通常最能代表耐力底子有沒有慢慢變厚。
-          如果你之後要做 Hyrox 訓練安排，這張圖會比單看配速更容易判斷底量是否夠。
-        </p>
-        <div class="chart-wrap">
-          <svg id="distanceTrendChart" viewBox="0 0 760 360" aria-label="距離趨勢圖"></svg>
-        </div>
-      </article>
-
-      <article class="panel">
-        <h2>補充圖：2.4公里完成趨勢</h2>
-        <p class="desc">
-          這張圖專門看你每次室外跑步時，達到 2.4 公里的時間點有沒有越來越快。
-          因為 2.4 公里是固定目標，所以用完成時間看趨勢最直覺，越低就代表越快達標。
-        </p>
-        <div class="chart-wrap">
-          <svg id="target2400Chart" viewBox="0 0 760 360" aria-label="2.4公里完成時間趨勢圖"></svg>
-        </div>
-        <div class="legend" id="target2400Summary"></div>
-      </article>
-    </section>
-
-    <section class="panel" style="margin-top: 20px;">
-      <h2>補充圖：心率區間累積占比</h2>
-      <p class="desc">
-        這張圖統計有心率區間資料的室外跑步紀錄，呈現每個 Zone 累積時間占比。
-        如果長跑目標是控制在 Zone 2 或 Zone 3，可以先看這兩區加起來是否逐漸提高。
-      </p>
-      <div class="chart-wrap">
-        <svg id="heartRateZoneChart" viewBox="0 0 760 340" aria-label="心率區間累積占比圖"></svg>
-      </div>
-      <div class="legend" id="heartRateZoneSummary"></div>
-    </section>
-
-    <section class="panel" style="margin-top: 20px;">
-      <h2>補充圖：時間 × 距離 × 配速關係</h2>
-      <p class="desc">
-        這張保留下來當第二層判讀。當你先確認趨勢後，再回頭看單次訓練，
-        就能知道某一次是因為跑得久才跑得遠，還是真的效率變高。
-      </p>
-      <div class="chart-wrap">
-        <svg id="relationshipChart" viewBox="0 0 760 420" aria-label="時間距離配速關係圖"></svg>
-      </div>
-    </section>
-
-    <section class="panel" id="runDetailsPanel" style="margin-top: 20px;">
-      <h2 id="runDetailsHeading">跑步資料明細</h2>
-      <p class="desc">
-        這裡保留每筆原始紀錄的重要欄位，方便你對照圖表，確認資料是否符合你的訓練記憶。
-      </p>
-      <div class="table-wrap">
-        <table aria-labelledby="runDetailsHeading">
-          <thead>
-            <tr>
-              <th>日期</th>
-              <th>運動類型</th>
-              <th>時間</th>
-              <th>距離</th>
-              <th>平均配速</th>
-              <th>平均心率</th>
-              <th>耗力等級</th>
-            </tr>
-          </thead>
-          <tbody id="dataTable"></tbody>
-        </table>
-      </div>
-      <div class="table-actions">
-        <button class="table-toggle" id="tableToggle" type="button" aria-expanded="false"
-          aria-controls="dataTable">
-          展開全部
-        </button>
-      </div>
-      <p class="footnote">
-        資料來源：<code>03_Records/outdoor_run.csv</code>。目前圖表只納入「室外跑步」資料，未納入步行。
-      </p>
-    </section>
-    </div>
-
-    <div class="app-tab-panel" id="panel-training-plan" role="tabpanel" aria-labelledby="tab-training-plan" hidden>
-      <section class="hero tab-intro">
-        <h1>21 週訓練計畫</h1>
-        <p>
-          計畫期間為 2026/10/20～2027/03/13，每週三次、每次原則 40～70 分鐘。
-          健身房全期共十堂，前期每 2～3 週一次，最後 5 週每週一次。
-          安全完賽是主要目標，1 小時 45 分是第 19 週模擬後再評估的挑戰目標。
-        </p>
-        <div class="notice">
-          右腳踝平常基準約 3／10。若跑步時出現、隔天仍明顯或高於平常，下一次降低距離或強度；
-          若有腫脹、跛行或無法承重，停止訓練並尋求專業評估。
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>查看訓練安排</h2>
-        <p class="desc">週檢視可閱讀每次課程細節；月檢視可快速確認哪幾天安排訓練。</p>
-        <p class="desc">
-          計畫來源：<a href="data/hyrox_training_plan_2027_v0.10.xlsx" download>下載訓練計畫 Excel</a>。
-          日後可先調整 Excel，再更新網頁資料，保留依真實訓練狀況修訂的彈性。
-        </p>
-        <div class="training-toolbar">
-          <div class="view-toggle" aria-label="訓練計畫檢視方式">
-            <button class="view-toggle-button" id="weekViewButton" type="button" aria-pressed="true">週檢視</button>
-            <button class="view-toggle-button" id="monthViewButton" type="button" aria-pressed="false">月檢視</button>
-          </div>
-          <div class="period-navigation">
-            <button class="period-nav-button" id="planPrevButton" type="button" aria-label="上一個期間">&lt;</button>
-            <div class="period-label" id="trainingPeriodLabel" aria-live="polite"></div>
-            <button class="period-nav-button" id="planNextButton" type="button" aria-label="下一個期間">&gt;</button>
-          </div>
-        </div>
-        <div class="training-summary-line" id="trainingPlanSummary"></div>
-      </section>
-
-      <div id="trainingWeekView"></div>
-      <div id="trainingMonthView" hidden></div>
-    </div>
-
-    <div class="app-tab-panel" id="panel-race-rules" role="tabpanel" aria-labelledby="tab-race-rules" hidden>
-      <section class="hero tab-intro">
-        <h1>男子公開組八站規則</h1>
-        <p>
-          依照比賽順序選擇站點，查看距離、重量、動作規則與訓練提醒。
-          內容由獨立 Markdown 文件維護，2026／2027 完整規則與台北站技術說明發布後仍需再次核對。
-        </p>
-      </section>
-
-      <div class="station-tabs" id="stationTabs" role="tablist" aria-label="HYROX 八個比賽站點"></div>
-      <section class="station-content" id="stationContent" aria-live="polite">
-        <div class="station-visual">
-          <img id="stationImage" src="assets/hyrox-stations/01-skierg-v2.png" alt="男子背向鏡頭並正面操作 SkiErg 的原創線條示意圖" />
-        </div>
-        <article class="station-copy" id="stationCopy">
-          <h2>讀取比賽規則中</h2>
-          <p>正在載入站點資料。</p>
-        </article>
-      </section>
-      <p class="rules-status" id="rulesStatus">規則資料來源：<code>data/hyrox_competition_rules.md</code></p>
-    </div>
     </main>
     <footer class="app-footer" aria-label="網站版本資訊">
-      <a class="version-meta" href="outdoor_run_changelog.html"
-        aria-label="查看更新紀錄，版本 0.2.33，更新日期 12 月 2 日">
+      <a class="version-meta" href="outdoor_run_changelog.html" aria-label="查看更新紀錄，版本 0.2.34，更新日期 12 月 5 日">
         <span class="version-meta-label">查看更新紀錄</span>
-        <span class="update-line">Ver. 0.2.33｜12/02</span>
+        <span class="update-line">Ver. 0.2.34｜12/05</span>
       </a>
     </footer>
   </div>
@@ -2602,7 +2602,8 @@
       { date: "2026-11-19", type: "室外跑步", duration: "0:45:42", distanceKm: 7.02, pace: "6'30\"", heartRate: 145, effort: 5, effortLabel: "適中", target2400: "14:56", heartRateZones: ["00:42", "02:36", "32:51", "01:41", "00:00"] },
       { date: "2026-11-22", type: "室外跑步", duration: "0:53:26", distanceKm: 7.67, pace: "6'58\"", heartRate: 152, effort: 6, effortLabel: "適中", target2400: "16:37", heartRateZones: ["00:45", "01:36", "23:23", "26:57", "00:00"] },
       { date: "2026-11-25", type: "室外跑步", duration: "0:46:16", distanceKm: 6.92, pace: "6'41\"", heartRate: 150, effort: 7, effortLabel: "困難", target2400: "15:22", heartRateZones: ["00:00", "00:06", "22:59", "03:53", "00:00"] },
-      { date: "2026-12-01", type: "室外跑步", duration: "0:46:15", distanceKm: 7.18, pace: "6'26\"", heartRate: 158, effort: 7, effortLabel: "困難", target2400: "15:00", heartRateZones: ["00:30", "00:18", "16:16", "13:04", "14:10"] }
+      { date: "2026-12-01", type: "室外跑步", duration: "0:46:15", distanceKm: 7.18, pace: "6'26\"", heartRate: 158, effort: 7, effortLabel: "困難", target2400: "15:00", heartRateZones: ["00:30", "00:18", "16:16", "13:04", "14:10"] },
+      { date: "2026-12-03", type: "室外跑步", duration: "0:46:41", distanceKm: 7.14, pace: "6'32\"", heartRate: 160, effort: 7, effortLabel: "困難", target2400: "15:12", heartRateZones: ["01:01", "00:20", "05:06", "32:53", "07:10"] }
     ];
 
     function parseDurationToMinutes(text) {
@@ -2898,23 +2899,23 @@
             <span class="run-goal-period">${period}</span>
           </div>
           ${renderRunGoalMetric({
-            label: "累積跑步時間",
-            goalLabel: "時間",
-            actual: sumRunMinutes(startDateKey, endDateKey),
-            targetValue: target?.targetMinutes,
-            unit: "分鐘",
-            unitLabel: "分鐘",
-            decimals: 0,
-          })}
+        label: "累積跑步時間",
+        goalLabel: "時間",
+        actual: sumRunMinutes(startDateKey, endDateKey),
+        targetValue: target?.targetMinutes,
+        unit: "分鐘",
+        unitLabel: "分鐘",
+        decimals: 0,
+      })}
           ${renderRunGoalMetric({
-            label: "累積跑量",
-            goalLabel: "跑量",
-            actual: sumRunDistance(startDateKey, endDateKey),
-            targetValue: target?.targetKm,
-            unit: "km",
-            unitLabel: "公里",
-            decimals: 1,
-          })}
+        label: "累積跑量",
+        goalLabel: "跑量",
+        actual: sumRunDistance(startDateKey, endDateKey),
+        targetValue: target?.targetKm,
+        unit: "km",
+        unitLabel: "公里",
+        decimals: 1,
+      })}
         </section>
       `;
     }
