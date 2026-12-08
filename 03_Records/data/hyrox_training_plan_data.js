@@ -1,7 +1,7 @@
 window.HYROX_TRAINING_PLAN = {
   "meta": {
-    "version": "v0.10",
-    "approvedDate": "2026-11-28",
+    "version": "v0.11",
+    "approvedDate": "2026-12-08",
     "planStart": "2026-10-20",
     "planEnd": "2027-03-13",
     "raceDate": "2027-03-13",
@@ -9,7 +9,7 @@ window.HYROX_TRAINING_PLAN = {
     "weekStartsOn": "星期日",
     "sessionCount": 63,
     "gymSessionCount": 10,
-    "sourceWorkbook": "hyrox_training_plan_2027_v0.10.xlsx"
+    "sourceWorkbook": "hyrox_training_plan_2027_v0.11.xlsx"
   },
   "runningTargets": [
     {
@@ -83,6 +83,14 @@ window.HYROX_TRAINING_PLAN = {
       "targetKm": 58.2,
       "targetMinutes": 400,
       "note": "2026 年 12 月距離 58.2 公里、時間 400 分鐘；2026-11-28 使用者批准"
+    },
+    {
+      "type": "weekly",
+      "start": "2026-12-06",
+      "end": "2026-12-12",
+      "targetKm": 14.9,
+      "targetMinutes": 103,
+      "note": "2026/12/06～12/12 距離 14.9 公里、時間 103 分鐘；2026-12-08 使用者批准"
     }
   ],
   "sessions": [
