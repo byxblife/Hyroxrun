@@ -2025,7 +2025,8 @@
         <h2>補充圖：2.4公里完成趨勢</h2>
         <p class="desc">
           這張圖專門看你每次室外跑步時，達到 2.4 公里的時間點有沒有越來越快。
-          因為 2.4 公里是固定目標，所以用完成時間看趨勢最直覺，越低就代表越快達標。
+          因為 2.4 公里是固定目標，所以用完成時間看趨勢最直覺，越低就代表越快達標。<br>
+          2026/12/22（約 13:49）與 12/24（約 16:41）為相鄰距離與時間點線性插值估算，非精確實測；估算值以「約」標示。
         </p>
         <div class="chart-wrap">
           <svg id="target2400Chart" viewBox="0 0 760 360" aria-label="2.4公里完成時間趨勢圖"></svg>
@@ -2153,9 +2154,9 @@
     </main>
     <footer class="app-footer" aria-label="網站版本資訊">
       <a class="version-meta" href="outdoor_run_changelog.html"
-        aria-label="查看更新紀錄，版本 0.2.42，更新日期 12 月 21 日">
+        aria-label="查看更新紀錄，版本 0.2.43，更新日期 12 月 26 日">
         <span class="version-meta-label">查看更新紀錄</span>
-        <span class="update-line">Ver. 0.2.42｜12/21</span>
+        <span class="update-line">Ver. 0.2.43｜12/26</span>
       </a>
     </footer>
   </div>
@@ -2606,7 +2607,9 @@
       { date: "2026-12-03", type: "室外跑步", duration: "0:46:41", distanceKm: 7.14, pace: "6'32\"", heartRate: 160, effort: 7, effortLabel: "困難", target2400: "15:12", heartRateZones: ["01:01", "00:20", "05:06", "32:53", "07:10"] },
       { date: "2026-12-07", type: "室外跑步", duration: "0:45:45", distanceKm: 6.25, pace: "7'19\"", heartRate: 147, effort: 6, effortLabel: "適中", target2400: "18:03", heartRateZones: ["02:48", "07:49", "18:24", "16:33", "00:00"] },
       { date: "2026-12-10", type: "室外跑步", duration: "0:53:17", distanceKm: 8.63, pace: "6'10\"", heartRate: 156, effort: 7, effortLabel: "困難", target2400: "14:45", heartRateZones: ["01:39", "03:37", "13:12", "26:32", "08:17"] },
-      { date: "2026-12-21", type: "室外跑步", duration: "0:57:49", distanceKm: 8.89, pace: "6\'30\"", heartRate: 156, heartRateZones: ["00:44", "00:00", "05:39", "44:36", "00:18"], effort: 6, effortLabel: "適中" }
+      { date: "2026-12-21", type: "室外跑步", duration: "0:57:49", distanceKm: 8.89, pace: "6\'30\"", heartRate: 156, heartRateZones: ["00:44", "00:00", "05:39", "44:36", "00:18"], effort: 6, effortLabel: "適中" },
+      { date: "2026-12-22", type: "室外跑步", duration: "0:38:24", distanceKm: 6.30, pace: "6'06\"", heartRate: 160, effort: 7, effortLabel: "困難", target2400: "13:49", target2400Estimated: true, heartRateZones: ["00:30", "00:00", "00:40", "30:47", "02:24"] },
+      { date: "2026-12-24", type: "室外跑步", duration: "0:42:31", distanceKm: 6.11, pace: "6'58\"", heartRate: 142, effort: 5, effortLabel: "適中", target2400: "16:41", target2400Estimated: true, heartRateZones: ["03:51", "09:51", "27:59", "00:48", "00:00"] }
     ];
 
     function parseDurationToMinutes(text) {
@@ -3450,10 +3453,10 @@
         ${targetRuns.map((run, index) => `
           <g>
             <circle cx="${xScale(index)}" cy="${yScale(run.target2400Minutes)}" r="${run.date === best.date || run.date === latest.date ? 8 : 6}" fill="${run.date === best.date ? "#00d96d" : "#fd6d57"}" stroke="#ffffff" stroke-width="3">
-              <title>${run.dateLabel}｜2.4 公里 ${run.target2400}</title>
+              <title>${run.dateLabel}｜2.4 公里 ${run.target2400Estimated ? "約 " : ""}${run.target2400}${run.target2400Estimated ? "（估算）" : ""}</title>
             </circle>
             ${run.date === best.date || run.date === latest.date ? `
-              <text x="${xScale(index)}" y="${yScale(run.target2400Minutes) - 14}" text-anchor="middle" font-size="11" fill="${run.date === best.date ? "#00a95a" : "#fd6d57"}">${run.target2400}</text>
+              <text x="${xScale(index)}" y="${yScale(run.target2400Minutes) - 14}" text-anchor="middle" font-size="11" fill="${run.date === best.date ? "#00a95a" : "#fd6d57"}">${run.target2400Estimated ? "約 " : ""}${run.target2400}</text>
             ` : ""}
           </g>
         `).join("")}
@@ -3463,8 +3466,8 @@
 
       summary.innerHTML = `
         <span><i class="swatch" style="background:#fd6d57;"></i> 2.4 公里完成時間趨勢</span>
-        <span><i class="swatch" style="background:#00d96d;"></i> 最佳 ${best.dateLabel}｜${best.target2400}</span>
-        <span>最新 ${latest.dateLabel}｜${latest.target2400}｜${summaryText}</span>
+        <span><i class="swatch" style="background:#00d96d;"></i> 最佳 ${best.dateLabel}｜${best.target2400Estimated ? "約 " : ""}${best.target2400}</span>
+        <span>最新 ${latest.dateLabel}｜${latest.target2400Estimated ? "約 " : ""}${latest.target2400}｜${summaryText}</span>
       `;
     }
 
@@ -3557,7 +3560,7 @@
       const totalDuration = cumulativeRuns[cumulativeRuns.length - 1].cumulativeDuration;
       const totalDistance = cumulativeRuns[cumulativeRuns.length - 1].cumulativeDistance;
       const targetInsight = targetRuns.length
-        ? `2.4 公里目標目前最佳是 ${targetBest.dateLabel} 的 ${targetBest.target2400}；最新一次是 ${targetLatest.dateLabel} 的 ${targetLatest.target2400}，和最佳相比 ${targetLatest.target2400Minutes > targetBest.target2400Minutes ? "慢了" : "快了"} ${formatMinutesToClock(Math.abs(targetLatest.target2400Minutes - targetBest.target2400Minutes))}。`
+        ? `2.4 公里目標目前最佳是 ${targetBest.dateLabel} 的 ${targetBest.target2400Estimated ? "約 " : ""}${targetBest.target2400}；最新一次是 ${targetLatest.dateLabel} 的 ${targetLatest.target2400Estimated ? "約 " : ""}${targetLatest.target2400}，和最佳相比 ${targetLatest.target2400Minutes > targetBest.target2400Minutes ? "慢了" : "快了"} ${formatMinutesToClock(Math.abs(targetLatest.target2400Minutes - targetBest.target2400Minutes))}。`
         : "目前還沒有足夠的 2.4 公里完成時間資料，所以這一版先不對 2.4 公里目標做趨勢判讀。";
 
       const insights = [

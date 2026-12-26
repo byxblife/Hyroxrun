@@ -357,7 +357,7 @@
           <h1>更新紀錄</h1>
           <p class="intro">依日期由新到舊整理網站功能、資料與版面更新。預設先顯示最新 10 筆，需要時可在頁面下方展開較早紀錄。</p>
         </div>
-        <p class="record-count"><strong>83</strong>筆更新紀錄</p>
+        <p class="record-count"><strong>84</strong>筆更新紀錄</p>
       </div>
     </header>
 
@@ -365,10 +365,23 @@
       <div class="change-list" role="list" aria-label="最新更新紀錄">
         <article class="change-entry" role="listitem">
           <div class="change-meta">
+            <time datetime="2026-12-26">2026/12/26</time>
+            <span class="version-badge">Ver. 0.2.43</span>
+            <span class="action-badge">新增</span>
+            <span class="latest-badge">最新</span>
+          </div>
+          <div class="change-detail">
+            <p>新增 12/22、12/24 室外跑步紀錄並同步 <code>outdoor_run.csv</code> 與分析網頁；12/22：6.30 公里／38:24／6′06″ 每公里，平均心率 160，耗力 7（困難）；12/24：6.11 公里／42:31／6′58″ 每公里，平均心率 142，耗力 5（適中）。心率區間時間按截圖原值記錄，未補足 12/22 的 4:03 及 12/24 的 0:02 差額；CSV 的最高、最低心率為圖表顯示範圍，並非原始逐筆心率資料。</p>
+            <p>2.4 公里完成時間經使用者確認採相鄰點線性插值、四捨五入至秒：12/22（2.36 km／13:37，2.41 km／13:52）約 <code>13:49</code>；12/24（2.39 km／16:37，2.43 km／16:52）約 <code>16:41</code>。CSV 維持時間格式，這兩筆為估算值；趨勢圖及摘要以「約」標示。週目標 14.9 公里／103 分鐘、月目標 58.2 公里／400 分鐘維持不變。</p>
+            <p>來源：<code>01_Original_Context/records/20261222/IMG_8120–8124.PNG</code>、<code>01_Original_Context/records/20261224/IMG_8125–8129.PNG</code>；原始截圖未修改，與 CSV 均保留本機；Git 同步範圍僅限兩份 HTML。</p>
+            <p class="git-reference"><span>Git 參考</span><code>新增 12/22、12/24 跑步紀錄並更新至 0.2.43</code></p>
+          </div>
+        </article>
+        <article class="change-entry" role="listitem">
+          <div class="change-meta">
             <time datetime="2026-12-21">2026/12/21</time>
             <span class="version-badge">Ver. 0.2.42</span>
             <span class="action-badge">編輯</span>
-            <span class="latest-badge">最新</span>
           </div>
           <div class="change-detail">
             <p>將 12/21 室外跑步的耗力等級補為 <code>6（適中）</code>；保留跑步摘要及心率，不重複加計跑量。</p>
