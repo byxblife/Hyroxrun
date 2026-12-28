@@ -203,14 +203,14 @@
 
     .stats-metrics {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       margin: 18px 0 0;
       padding: 0;
     }
 
     .stat-metric {
       min-width: 0;
-      padding: 4px 18px;
+      padding: 4px clamp(8px, 1vw, 18px);
       border-left: 1px solid rgba(47, 123, 246, 0.16);
     }
 
@@ -228,7 +228,8 @@
 
     .stat-value {
       margin: 0;
-      font-size: 28px;
+      font-size: clamp(18px, 2.15vw, 28px);
+      white-space: nowrap;
       font-weight: 800;
       line-height: 1;
       color: var(--ink);
@@ -1499,6 +1500,29 @@
       }
     }
 
+    @media (min-width: 769px) and (max-width: 899px) {
+      .stats-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stat-metric {
+        padding: 14px 12px;
+      }
+
+      .stat-metric:nth-child(3n + 1) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .stat-metric:nth-child(n + 4) {
+        border-top: 1px solid rgba(47, 123, 246, 0.16);
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+    }
+
     @media (max-width: 768px) {
       .shell {
         padding: 18px 14px 44px;
@@ -1854,6 +1878,21 @@
       }
     }
 
+    @media (max-width: 375px) {
+      .stat-metric {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
+      .stat-metric:nth-child(odd) {
+        padding-left: 0;
+      }
+
+      .stat-value {
+        font-size: 18px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .table-toggle {
         transition: none;
@@ -2154,9 +2193,9 @@
     </main>
     <footer class="app-footer" aria-label="網站版本資訊">
       <a class="version-meta" href="outdoor_run_changelog.html"
-        aria-label="查看更新紀錄，版本 0.2.44，更新日期 12 月 26 日">
+        aria-label="查看更新紀錄，版本 0.2.45，更新日期 12 月 28 日">
         <span class="version-meta-label">查看更新紀錄</span>
-        <span class="update-line">Ver. 0.2.44｜12/26</span>
+        <span class="update-line">Ver. 0.2.45｜12/28</span>
       </a>
     </footer>
   </div>
@@ -2641,6 +2680,14 @@
       return `${minutes}:${String(seconds).padStart(2, "0")}`;
     }
 
+    function formatMinutesToHoursClock(value) {
+      const totalSeconds = Math.round(value * 60);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return hours + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
     function parseZoneClockToSeconds(text) {
       if (!text) return 0;
       const parts = text.split(":").map(Number);
@@ -3061,6 +3108,8 @@
       const avgDuration = average(runs.map((run) => run.durationMinutes));
       const avgDistance = average(runs.map((run) => run.distanceKm));
       const avgPace = average(runs.map((run) => run.paceMinutes));
+      const totalDuration = runs.reduce((sum, run) => sum + run.durationMinutes, 0);
+      const totalDistance = runs.reduce((sum, run) => sum + run.distanceKm, 0);
       const longest = [...runs].sort((a, b) => b.durationMinutes - a.durationMinutes)[0];
       const metrics = [
         {
@@ -3078,6 +3127,14 @@
         {
           label: "平均配速",
           value: formatPace(avgPace)
+        },
+        {
+          label: "累積訓練時間",
+          value: formatMinutesToHoursClock(totalDuration)
+        },
+        {
+          label: "累積跑量",
+          value: totalDistance.toFixed(2) + " km"
         }
       ];
 
@@ -3099,6 +3156,7 @@
           </dl>
           <div class="stats-summary-footer" id="statsSummaryNote">
             <span>已排除步行資料</span>
+            <span>累積訓練時間：時:分:秒</span>
             <span>最長單次：${longest.dateLabel}・${longest.distanceKm.toFixed(2)} km</span>
           </div>
         </article>
