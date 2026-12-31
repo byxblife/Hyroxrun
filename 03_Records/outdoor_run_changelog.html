@@ -357,7 +357,7 @@
           <h1>更新紀錄</h1>
           <p class="intro">依日期由新到舊整理網站功能、資料與版面更新。預設先顯示最新 10 筆，需要時可在頁面下方展開較早紀錄。</p>
         </div>
-        <p class="record-count"><strong>86</strong>筆更新紀錄</p>
+        <p class="record-count"><strong>87</strong>筆更新紀錄</p>
       </div>
     </header>
 
@@ -365,10 +365,23 @@
       <div class="change-list" role="list" aria-label="最新更新紀錄">
         <article class="change-entry" role="listitem">
           <div class="change-meta">
+            <time datetime="2026-12-31">2026/12/31</time>
+            <span class="version-badge">Ver. 0.2.46</span>
+            <span class="action-badge">新增</span>
+            <span class="latest-badge">最新</span>
+          </div>
+          <div class="change-detail">
+            <p>新增 12/30 室外跑步紀錄並同步 <code>outdoor_run.csv</code> 與分析網頁：6.17 公里／41:29／6′43″ 每公里，平均心率 154，耗力 6（適中）；2.4 公里完成時間 <code>16:37</code>（截圖顯示 2.40 公里，非插值估算）。心率區間依截圖原值記錄，合計 36:46，未補足 4:43 差額；CSV 最高、最低心率為圖表顯示範圍，非原始逐筆資料。</p>
+            <p>本週累計 6.17 公里／41:29，12 月累計 56.67 公里／372:11；所有戶外跑步累計 80 次、462.17 公里／58:42:47。週目標 15.5 公里／115 分鐘及 12 月月目標 58.2 公里／400 分鐘維持不變。</p>
+            <p>來源：<code>01_Original_Context/records/20261230/IMG_8194–8197.PNG</code>。原始截圖未修改，與 CSV 均保留本機；Git 同步範圍僅限兩份 HTML。</p>
+            <p class="git-reference"><span>Git 參考</span><code>新增 12/30 跑步紀錄並更新至 0.2.46</code></p>
+          </div>
+        </article>
+        <article class="change-entry" role="listitem">
+          <div class="change-meta">
             <time datetime="2026-12-28">2026/12/28</time>
             <span class="version-badge">Ver. 0.2.45</span>
             <span class="action-badge">編輯</span>
-            <span class="latest-badge">最新</span>
           </div>
           <div class="change-detail">
             <p>戶外跑步累積摘要卡片保留既有四欄，右側新增 <code>累積訓練時間</code>（時:分:秒）及 <code>累積跑量</code>（公里、兩位小數）。以現有室外跑步資料逐筆加總，自動連動後續紀錄，排除步行；目前 79 筆合計 58:01:18、456.00 公里。</p>
