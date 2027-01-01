@@ -115,6 +115,14 @@ window.HYROX_TRAINING_PLAN = {
       "targetKm": 15.5,
       "targetMinutes": 115,
       "note": "2026/12/27～2027/01/02 距離 15.5 公里、時間 115 分鐘；2026-12-26 使用者批准"
+    },
+    {
+      "type": "monthly",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "targetKm": 58.2,
+      "targetMinutes": 400,
+      "note": "2027 年 1 月距離 58.2 公里、時間 400 分鐘；2027-01-02 使用者批准"
     }
   ],
   "sessions": [
